@@ -17,15 +17,29 @@ body {
   min-height: 100vh;
   font-family: Arial, sans-serif;
   color: white;
-  background:
-    radial-gradient(circle at top, #713b91, transparent 50%),
-    linear-gradient(145deg, #130b25, #311344, #722e75);
 }
+
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--fixed-bg-height, 100vh);
+  background-image: url("mia.png");
+  background-position: center center;
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+
 
 .app {
   width: 100%;
   max-width: 440px;
-  min-height: 100vh;
+  min-height: 100dvh;
   margin: auto;
   display: flex;
   flex-direction: column;
@@ -118,9 +132,9 @@ header {
   max-height: 400px;
   overflow-y: auto;
   padding: 14px;
-  background: #ffffff0d;
-  border: 1px solid #ffffff18;
-  border-radius: 22px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
 }
 
 .message {
@@ -171,30 +185,197 @@ input {
   font-size: 14px;
 }
 
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #190d2d;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("mia.png") center center / cover no-repeat;
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #19002033,
+    #26002522,
+    #19002055
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.app {
+  width: 100%;
+  max-width: 440px;
+  height: 100dvh;
+  min-height: 0;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #30052d55;
+  border: 1px solid #ff8bea66;
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 18px #ff36d544;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #ff9bea;
+  box-shadow: 0 0 12px #ff55e9;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.info {
+  flex: 1;
+}
+
+.info h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+}
+
+.info p {
+  margin: 0;
+  font-size: 12px;
+  color: #f4c5ee;
+}
+
+.online {
+  color: #58ff9c;
+}
+
+.chat {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 8px;
+  background: transparent;
+  border: none;
+}
+
+.message {
+  width: fit-content;
+  max-width: 85%;
+  padding: 13px 15px;
+  margin: 12px 0;
+  border-radius: 19px;
+  line-height: 1.5;
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  backdrop-filter: blur(14px);
+}
+
+.mia {
+  background: #4c124cbb;
+  border: 1px solid #ff80e766;
+  border-bottom-left-radius: 5px;
+  box-shadow: 0 0 12px #ff36d522;
+}
+
+.user {
+  background: linear-gradient(135deg,#ed159cdd,#a82bce);
+  border: 1px solid #ffb2ed;
+  margin-left: auto;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 0 15px #ff36d555;
+}
+
+.typing {
+  color: #ffc3f4;
+  font-size: 12px;
+  padding: 8px;
+}
+
+.input-area {
+  display: flex;
+  gap: 9px;
+  margin-top: 8px;
+  padding: 10px;
+  background: #35072f99;
+  border: 1px solid #ff8bea88;
+  border-radius: 35px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 18px #ff36d544;
+  flex-shrink: 0;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px;
+  border: none;
+  outline: none;
+  color: white;
+  background: transparent;
+  font-size: 15px;
+}
+
 input::placeholder {
-  color: #d7b9e1;
+  color: #f0b5e9;
 }
 
 button {
   border: none;
-  border-radius: 30px;
-  padding: 0 19px;
-  background: linear-gradient(135deg,#f5a7df,#c48aff);
-  color: #41134f;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg,#ff36c7,#c000ff);
+  color: white;
   font-weight: bold;
-  font-size: 15px;
+  font-size: 19px;
   cursor: pointer;
+  box-shadow: 0 0 15px #ff36d5;
 }
 
 button:active {
-  transform: scale(.95);
+  transform: scale(.93);
 }
 
 footer {
   text-align: center;
-  color: #d9bde9;
-  font-size: 11px;
-  padding: 8px;
+  color: #ffd0f5;
+  font-size: 12px;
+  padding: 9px 4px;
+  flex-shrink: 0;
 }
 </style>
 </head>
@@ -210,14 +391,14 @@ footer {
   </div>
   <div>✨</div>
 </header>
-
-<section class="profile">
-<div class="big-avatar">
-  <img src="mia.png" alt="Mia">
-</div>
+<div class="profile">
+  <div class="big-avatar">
+    <img src="mia.png" alt="Mia">
+  </div>
   <h1>Hello, Baby! 💗</h1>
   <p>Your cute little Mia is here for you.</p>
-</section>
+</div>
+
 
 <div class="chat" id="chat">
   <div class="message mia">
@@ -246,6 +427,18 @@ footer {
 
 
 <script>
+  
+const setBackgroundHeight = () => {
+  document.documentElement.style.setProperty(
+    "--fixed-bg-height",
+    window.screen.height + "px"
+  );
+};
+
+setBackgroundHeight();
+
+window.addEventListener("resize", setBackgroundHeight);
+
 const chat = document.getElementById("chat");
 const input = document.getElementById("message");
 
