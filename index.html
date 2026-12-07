@@ -426,8 +426,8 @@ footer {
 </div>
 
 
+
 <script>
-  
 const setBackgroundHeight = () => {
   document.documentElement.style.setProperty(
     "--fixed-bg-height",
@@ -436,7 +436,6 @@ const setBackgroundHeight = () => {
 };
 
 setBackgroundHeight();
-
 window.addEventListener("resize", setBackgroundHeight);
 
 const chat = document.getElementById("chat");
@@ -452,6 +451,35 @@ function addMessage(text, type) {
   chat.scrollTop = chat.scrollHeight;
 }
 
+function addImageMessage(base64, mimeType, caption) {
+  const div = document.createElement("div");
+  div.className = "message mia";
+
+  const image = document.createElement("img");
+  image.src = "data:" + mimeType + ";base64," + base64;
+  image.alt = "Mia generated image";
+  image.style.maxWidth = "100%";
+  image.style.width = "100%";
+  image.style.height = "auto";
+  image.style.display = "block";
+  image.style.borderRadius = "14px";
+
+  div.appendChild(image);
+
+  if (caption) {
+    const text = document.createElement("p");
+    text.textContent = caption;
+    div.appendChild(text);
+  }
+
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function isImageRequest(text) {
+  return /generate image|create (an? )?image|make (an? )?image|draw (me|a|an)?|show me (a )?(picture|photo|image)|send me (a )?(picture|photo|pic|image)|picture of|photo of|image of|mia image|mia photo|your photo|un photo|un pic|oru (photo|pic|image)|photo anuppu|pic anuppu|image create pannu|picture create pannu|photo create pannu|oru padam/i.test(text);
+}
+
 async function sendMessage() {
   const text = input.value.trim();
   if (!text) return;
@@ -462,26 +490,45 @@ async function sendMessage() {
 
   const typing = document.createElement("div");
   typing.className = "typing";
-  typing.textContent = "Mia is thinking... 💗";
+  typing.textContent = isImageRequest(text)
+    ? "Mia is creating your picture... 💗"
+    : "Mia is thinking... 💗";
+
   chat.appendChild(typing);
 
   try {
+    const imageRequest = isImageRequest(text);
+
+    const requestData = imageRequest
+      ? { action: "generate_image", message: text }
+      : { message: text };
+
     const response = await fetch(API_URL, {
       method: "POST",
       redirect: "follow",
       headers: {
         "Content-Type": "text/plain;charset=utf-8"
       },
-      body: JSON.stringify({ message: text })
+      body: JSON.stringify(requestData)
     });
 
     const data = await response.json();
+
     if (!response.ok || data.error) {
       throw new Error(data.error || "Request failed");
     }
 
     typing.remove();
-    addMessage(data.reply || "Mia couldn't reply.", "mia");
+
+    if (data.type === "image" && data.image) {
+      addImageMessage(
+        data.image,
+        data.mimeType || "image/png",
+        data.reply || "Here is your picture, baby! 💗"
+      );
+    } else {
+      addMessage(data.reply || "Mia couldn't reply.", "mia");
+    }
 
   } catch (error) {
     typing.remove();
