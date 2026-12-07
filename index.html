@@ -483,8 +483,9 @@ function addImageMessage(base64, mimeType, caption) {
   chat.scrollTop = chat.scrollHeight;
 }
 
+
 function isImageRequest(text) {
-  return /generate image|create (an? )?image|make (an? )?image|draw (me|a|an)?|show me (a )?(picture|photo|image)|send me (a )?(picture|photo|pic|image)|picture of|photo of|image of|mia image|mia photo|your photo|un photo|un pic|oru (photo|pic|image)|photo anuppu|pic anuppu|image create pannu|picture create pannu|photo create pannu|oru padam/i.test(text);
+  return /generate image|create (an? )?image|make (an? )?image|draw (me|a|an)?|show me (a )?(picture|photo|image|pic)|send me (a )?(picture|photo|pic|image)|picture of|photo of|image of|mia image|mia photo|your photo|un photo|un pic|oru (photo|pic|image|padam)|photo anuppu|pic anuppu|image create pannu|picture create pannu|photo create pannu|oru padam|hot pic|hot picture|glamorous (photo|pic|picture|image)|fashion photoshoot|photoshoot|party outfit|evening dress|outfit photo|stylish (photo|pic|picture)|romantic photoshoot|beautiful (photo|pic|picture)|sexy (photo|pic|picture)|attractive (photo|pic|picture)/i.test(text);
 }
 
 async function sendMessage() {
