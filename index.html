@@ -442,7 +442,14 @@ const chat = document.getElementById("chat");
 const input = document.getElementById("message");
 
 const API_URL = "https://script.google.com/macros/s/AKfycbxYT28A-F1jRYWTxGDvW8uttbKrUkQcYU197rmbId8VkIdc2iJeurT_ydVC0rIwqfnC6A/exec";
+let sessionId = localStorage.getItem("mia_session_id");
 
+if (!sessionId) {
+  sessionId = "mia_" + Date.now() + "_" +
+    Math.random().toString(36).slice(2);
+
+  localStorage.setItem("mia_session_id", sessionId);
+}
 function addMessage(text, type) {
   const div = document.createElement("div");
   div.className = "message " + type;
@@ -500,8 +507,8 @@ async function sendMessage() {
     const imageRequest = isImageRequest(text);
 
     const requestData = imageRequest
-      ? { action: "generate_image", message: text }
-      : { message: text };
+      ? { action: "generate_image", message: text, sessionId }
+: { message: text, sessionId };
 
     const response = await fetch(API_URL, {
       method: "POST",
